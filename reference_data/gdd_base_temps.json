@@ -1,0 +1,463 @@
+{
+  "_metadata": {
+    "description": "Crop-specific base and upper threshold temperatures (°C) for Growing Degree Day (GDD) calculations, plus GDD accumulation thresholds that bracket each phenological stage. Temperatures sourced from public agronomic references (CIMMYT, IRRI, FAO, USDA-NASS).",
+    "units": {
+      "base_temp_c": "Celsius — below this temperature, no thermal accumulation occurs",
+      "upper_temp_c": "Celsius — temperatures above this are capped at this value before GDD calculation",
+      "gdd_method": "Simple averaging method: GDD_daily = max(0, ((T_max + T_min)/2) - T_base), capped at upper threshold"
+    },
+    "references": [
+      "McMaster & Wilhelm (1997) — Growing degree-days: one equation, two interpretations. Agricultural and Forest Meteorology.",
+      "CIMMYT wheat phenology training manual (2013)",
+      "IRRI Rice knowledge bank — rice growth stages",
+      "USDA-NASS cotton crop progress methodology",
+      "AVRDC (WorldVeg) — tomato production guidelines"
+    ]
+  },
+  "wheat": {
+    "base_temp_c": 0.0,
+    "upper_temp_c": 35.0,
+    "gdd_method": "simple_average",
+    "stages": [
+      {
+        "stage": "germination",
+        "stage_code": "GS_00",
+        "gdd_start": 0,
+        "gdd_end": 60,
+        "description": "Seed germination to seedling emergence (Zadoks 00-09)",
+        "notes": "Days after sowing: ~0-5 days"
+      },
+      {
+        "stage": "seedling_emergence",
+        "stage_code": "GS_10",
+        "gdd_start": 60,
+        "gdd_end": 150,
+        "description": "Seedling emergence to end of tillering initiation (Zadoks 10-21)",
+        "notes": "Approx days 5-15"
+      },
+      {
+        "stage": "tillering",
+        "stage_code": "GS_20",
+        "gdd_start": 150,
+        "gdd_end": 400,
+        "description": "Active tillering phase (Zadoks 21-29)",
+        "notes": "Approx days 15-40"
+      },
+      {
+        "stage": "stem_elongation",
+        "stage_code": "GS_30",
+        "gdd_start": 400,
+        "gdd_end": 650,
+        "description": "Stem elongation / jointing (Zadoks 30-39)",
+        "notes": "Approx days 40-65"
+      },
+      {
+        "stage": "booting",
+        "stage_code": "GS_40",
+        "gdd_start": 650,
+        "gdd_end": 800,
+        "description": "Booting — flag leaf sheath extending (Zadoks 40-47)",
+        "notes": "Approx days 65-80"
+      },
+      {
+        "stage": "heading",
+        "stage_code": "GS_50",
+        "gdd_start": 800,
+        "gdd_end": 950,
+        "description": "Ear / head emergence (Zadoks 51-59)",
+        "notes": "Approx days 80-95"
+      },
+      {
+        "stage": "flowering_anthesis",
+        "stage_code": "GS_60",
+        "gdd_start": 950,
+        "gdd_end": 1050,
+        "description": "Flowering and anthesis (Zadoks 60-69) — critical pollination window",
+        "notes": "Approx days 95-105"
+      },
+      {
+        "stage": "grain_fill_early",
+        "stage_code": "GS_70",
+        "gdd_start": 1050,
+        "gdd_end": 1350,
+        "description": "Early grain fill — milk stage (Zadoks 70-77)",
+        "notes": "Approx days 105-135"
+      },
+      {
+        "stage": "grain_fill_late",
+        "stage_code": "GS_80",
+        "gdd_start": 1350,
+        "gdd_end": 1600,
+        "description": "Late grain fill — dough to hard dough (Zadoks 80-87)",
+        "notes": "Approx days 135-160"
+      },
+      {
+        "stage": "ripening",
+        "stage_code": "GS_90",
+        "gdd_start": 1600,
+        "gdd_end": 1800,
+        "description": "Ripening and maturity — ready for harvest (Zadoks 91-99)",
+        "notes": "Approx days 160-180"
+      }
+    ],
+    "total_gdd_to_maturity": 1800,
+    "typical_season_days": 120
+  },
+  "rice": {
+    "base_temp_c": 10.0,
+    "upper_temp_c": 40.0,
+    "gdd_method": "simple_average",
+    "stages": [
+      {
+        "stage": "germination",
+        "stage_code": "GS_00",
+        "gdd_start": 0,
+        "gdd_end": 80,
+        "description": "Germination and seedling emergence",
+        "notes": "Transplanted rice: DAS 0-7; Direct-seeded: DAS 0-10"
+      },
+      {
+        "stage": "seedling",
+        "stage_code": "GS_10",
+        "gdd_start": 80,
+        "gdd_end": 200,
+        "description": "Seedling stage — up to transplanting (for transplanted rice)",
+        "notes": "DAS ~7-20"
+      },
+      {
+        "stage": "tillering",
+        "stage_code": "GS_20",
+        "gdd_start": 200,
+        "gdd_end": 600,
+        "description": "Active tillering — from transplanting to maximum tiller number",
+        "notes": "DAS ~20-60 (varies by variety)"
+      },
+      {
+        "stage": "panicle_initiation",
+        "stage_code": "GS_30",
+        "gdd_start": 600,
+        "gdd_end": 750,
+        "description": "Panicle initiation — reproductive stage begins",
+        "notes": "DAS ~60-75"
+      },
+      {
+        "stage": "booting",
+        "stage_code": "GS_40",
+        "gdd_start": 750,
+        "gdd_end": 900,
+        "description": "Booting — panicle inside flag leaf sheath",
+        "notes": "DAS ~75-90"
+      },
+      {
+        "stage": "heading_flowering",
+        "stage_code": "GS_50",
+        "gdd_start": 900,
+        "gdd_end": 1050,
+        "description": "Heading and anthesis — panicle fully exserted, pollination",
+        "notes": "DAS ~90-105; heat stress critical here"
+      },
+      {
+        "stage": "grain_fill_milky",
+        "stage_code": "GS_60",
+        "gdd_start": 1050,
+        "gdd_end": 1250,
+        "description": "Milky grain fill — endosperm filling with liquid starch",
+        "notes": "DAS ~105-125"
+      },
+      {
+        "stage": "grain_fill_dough",
+        "stage_code": "GS_70",
+        "gdd_start": 1250,
+        "gdd_end": 1400,
+        "description": "Dough stage — starch consolidation",
+        "notes": "DAS ~125-140"
+      },
+      {
+        "stage": "maturity",
+        "stage_code": "GS_80",
+        "gdd_start": 1400,
+        "gdd_end": 1550,
+        "description": "Yellow ripening to full maturity — harvest ready",
+        "notes": "DAS ~140-155"
+      }
+    ],
+    "total_gdd_to_maturity": 1550,
+    "typical_season_days": 130
+  },
+  "cotton": {
+    "base_temp_c": 15.6,
+    "upper_temp_c": 37.8,
+    "gdd_method": "simple_average",
+    "stages": [
+      {
+        "stage": "germination",
+        "stage_code": "GS_00",
+        "gdd_start": 0,
+        "gdd_end": 50,
+        "description": "Germination to seedling emergence",
+        "notes": "Requires soil temp >18C; DAS ~5-10"
+      },
+      {
+        "stage": "seedling",
+        "stage_code": "GS_10",
+        "gdd_start": 50,
+        "gdd_end": 200,
+        "description": "Seedling to square initiation",
+        "notes": "DAS ~10-35 (two-leaf stage onward)"
+      },
+      {
+        "stage": "squaring",
+        "stage_code": "GS_20",
+        "gdd_start": 200,
+        "gdd_end": 450,
+        "description": "Square (flower bud) initiation and development",
+        "notes": "DAS ~35-70; key bollworm scouting period"
+      },
+      {
+        "stage": "flowering",
+        "stage_code": "GS_30",
+        "gdd_start": 450,
+        "gdd_end": 700,
+        "description": "First bloom to peak flowering",
+        "notes": "DAS ~70-100; bloom opens, then becomes pink then red"
+      },
+      {
+        "stage": "boll_development",
+        "stage_code": "GS_40",
+        "gdd_start": 700,
+        "gdd_end": 1100,
+        "description": "Boll development and filling",
+        "notes": "DAS ~100-150; most critical for yield"
+      },
+      {
+        "stage": "boll_opening",
+        "stage_code": "GS_50",
+        "gdd_start": 1100,
+        "gdd_end": 1400,
+        "description": "Boll opening and fibre maturation",
+        "notes": "DAS ~150-180; ready for first picking"
+      },
+      {
+        "stage": "maturity",
+        "stage_code": "GS_60",
+        "gdd_start": 1400,
+        "gdd_end": 1700,
+        "description": "Full maturity — multiple picking rounds complete",
+        "notes": "DAS ~180-210"
+      }
+    ],
+    "total_gdd_to_maturity": 1700,
+    "typical_season_days": 180
+  },
+  "tomato": {
+    "base_temp_c": 10.0,
+    "upper_temp_c": 30.0,
+    "gdd_method": "simple_average",
+    "stages": [
+      {
+        "stage": "germination",
+        "stage_code": "GS_00",
+        "gdd_start": 0,
+        "gdd_end": 80,
+        "description": "Germination to cotyledon emergence",
+        "notes": "Optimal soil temp 20-25C; DAS ~5-8"
+      },
+      {
+        "stage": "seedling",
+        "stage_code": "GS_10",
+        "gdd_start": 80,
+        "gdd_end": 300,
+        "description": "Seedling to transplant-ready stage (nursery phase)",
+        "notes": "DAS ~8-30; for direct-seeded, continues in field"
+      },
+      {
+        "stage": "vegetative",
+        "stage_code": "GS_20",
+        "gdd_start": 300,
+        "gdd_end": 600,
+        "description": "Rapid vegetative growth — canopy development",
+        "notes": "DAS ~30-60; from transplanting to first flower cluster visible"
+      },
+      {
+        "stage": "flowering",
+        "stage_code": "GS_30",
+        "gdd_start": 600,
+        "gdd_end": 800,
+        "description": "Flowering — first truss opens to peak bloom",
+        "notes": "DAS ~60-80; heat stress (>32C night) causes blossom drop"
+      },
+      {
+        "stage": "fruit_set",
+        "stage_code": "GS_40",
+        "gdd_start": 800,
+        "gdd_end": 1000,
+        "description": "Fruit set and early fruit development",
+        "notes": "DAS ~80-100; cell division phase determines final fruit size"
+      },
+      {
+        "stage": "fruit_development",
+        "stage_code": "GS_50",
+        "gdd_start": 1000,
+        "gdd_end": 1300,
+        "description": "Fruit enlargement and colour change initiation",
+        "notes": "DAS ~100-130"
+      },
+      {
+        "stage": "ripening",
+        "stage_code": "GS_60",
+        "gdd_start": 1300,
+        "gdd_end": 1500,
+        "description": "Ripening — breaker stage to full red, ready for harvest",
+        "notes": "DAS ~130-150; staggered harvest over 3-4 weeks"
+      }
+    ],
+    "total_gdd_to_maturity": 1500,
+    "typical_season_days": 120
+  },
+  "maize": {
+    "base_temp_c": 10.0,
+    "upper_temp_c": 30.0,
+    "gdd_method": "simple_average",
+    "stages": [
+      {
+        "stage": "germination",
+        "stage_code": "VE",
+        "gdd_start": 0,
+        "gdd_end": 50,
+        "description": "Germination to emergence",
+        "notes": "DAS ~5-7"
+      },
+      {
+        "stage": "vegetative_early",
+        "stage_code": "V1_V5",
+        "gdd_start": 50,
+        "gdd_end": 300,
+        "description": "V1-V5 early vegetative (1st to 5th leaf)",
+        "notes": "DAS ~7-25"
+      },
+      {
+        "stage": "vegetative_mid",
+        "stage_code": "V6_V10",
+        "gdd_start": 300,
+        "gdd_end": 600,
+        "description": "V6-V10 mid-vegetative; rapid growth phase begins",
+        "notes": "DAS ~25-45"
+      },
+      {
+        "stage": "vegetative_late",
+        "stage_code": "V11_VT",
+        "gdd_start": 600,
+        "gdd_end": 800,
+        "description": "V11 to VT (tasselling) — pre-flowering",
+        "notes": "DAS ~45-65"
+      },
+      {
+        "stage": "silking",
+        "stage_code": "R1",
+        "gdd_start": 800,
+        "gdd_end": 900,
+        "description": "Silking (R1) — silk emergence, pollination",
+        "notes": "DAS ~65-70; most critical stage for drought stress"
+      },
+      {
+        "stage": "blister",
+        "stage_code": "R2",
+        "gdd_start": 900,
+        "gdd_end": 1000,
+        "description": "Blister grain (R2) — kernel visible",
+        "notes": "DAS ~70-80"
+      },
+      {
+        "stage": "milk",
+        "stage_code": "R3",
+        "gdd_start": 1000,
+        "gdd_end": 1150,
+        "description": "Milk stage (R3) — starch accumulation begins",
+        "notes": "DAS ~80-95"
+      },
+      {
+        "stage": "dough",
+        "stage_code": "R4",
+        "gdd_start": 1150,
+        "gdd_end": 1350,
+        "description": "Dough stage (R4) — kernel paste-like",
+        "notes": "DAS ~95-115"
+      },
+      {
+        "stage": "dent",
+        "stage_code": "R5",
+        "gdd_start": 1350,
+        "gdd_end": 1500,
+        "description": "Dent (R5) — kernel dentition visible",
+        "notes": "DAS ~115-125"
+      },
+      {
+        "stage": "physiological_maturity",
+        "stage_code": "R6",
+        "gdd_start": 1500,
+        "gdd_end": 1700,
+        "description": "Physiological maturity (R6) — black layer formation; harvest any time",
+        "notes": "DAS ~125-135"
+      }
+    ],
+    "total_gdd_to_maturity": 1700,
+    "typical_season_days": 120
+  },
+  "soybean": {
+    "base_temp_c": 10.0,
+    "upper_temp_c": 30.0,
+    "gdd_method": "simple_average",
+    "stages": [
+      {
+        "stage": "germination",
+        "stage_code": "VE",
+        "gdd_start": 0,
+        "gdd_end": 60,
+        "description": "Germination to emergence",
+        "notes": "DAS ~5-10"
+      },
+      {
+        "stage": "vegetative",
+        "stage_code": "V1_V6",
+        "gdd_start": 60,
+        "gdd_end": 400,
+        "description": "Vegetative stages V1-V6 (unifoliate to 6th node)",
+        "notes": "DAS ~10-40"
+      },
+      {
+        "stage": "flowering",
+        "stage_code": "R1_R2",
+        "gdd_start": 400,
+        "gdd_end": 600,
+        "description": "R1 (beginning bloom) to R2 (full bloom)",
+        "notes": "DAS ~40-60; photoperiod sensitive"
+      },
+      {
+        "stage": "pod_development",
+        "stage_code": "R3_R4",
+        "gdd_start": 600,
+        "gdd_end": 900,
+        "description": "R3 (beginning pod) to R4 (full pod)",
+        "notes": "DAS ~60-85"
+      },
+      {
+        "stage": "seed_fill",
+        "stage_code": "R5_R6",
+        "gdd_start": 900,
+        "gdd_end": 1200,
+        "description": "R5 (beginning seed) to R6 (full seed)",
+        "notes": "DAS ~85-115; drought very damaging here"
+      },
+      {
+        "stage": "maturity",
+        "stage_code": "R7_R8",
+        "gdd_start": 1200,
+        "gdd_end": 1400,
+        "description": "R7 (beginning maturity) to R8 (full maturity) — harvest",
+        "notes": "DAS ~115-130"
+      }
+    ],
+    "total_gdd_to_maturity": 1400,
+    "typical_season_days": 120
+  }
+}

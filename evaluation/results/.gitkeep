@@ -1,0 +1,2 @@
+# This directory stores output artifacts from evaluation/run_golden_tests.py
+# and evaluation/run_ablation.py as described in Section 6 of the architecture document.

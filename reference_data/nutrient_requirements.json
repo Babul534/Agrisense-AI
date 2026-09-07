@@ -1,0 +1,322 @@
+{
+  "_metadata": {
+    "description": "Stage-wise NPK (Nitrogen, Phosphorus, Potassium) nutrient requirement recommendations for major Indian crops. Values are taken from ICAR (Indian Council of Agricultural Research) published recommendations and All India Coordinated Research Project (AICRP) trial data, which are the authoritative national standards for Indian farmers. Split application schedules are provided for each nutrient as they vary by stage.",
+    "units": {
+      "N_kg_per_ha": "Elemental nitrogen (kg/ha) to apply at this stage — NOT urea weight. To convert to urea (46% N): divide by 0.46.",
+      "P2O5_kg_per_ha": "Phosphorus as P2O5 (kg/ha). This is the Indian convention (matches fertiliser bag labels). To convert to elemental P: multiply by 0.44.",
+      "K2O_kg_per_ha": "Potassium as K2O (kg/ha). Indian convention. To convert to elemental K: multiply by 0.83.",
+      "season_total": "Total seasonal recommendation (kg/ha) — individual stage splits must sum to this."
+    },
+    "important_notes": [
+      "All values are general ICAR recommendations for medium-fertility soils. Actual dosage must be adjusted by soil test results (Soil Health Card).",
+      "Phosphorus and potassium are generally basal-applied (at sowing/transplanting) in a single shot; the stage they appear under reflects when the plant demand peaks, but the physical application is usually done at sowing for ease.",
+      "Nitrogen is always split-applied — never apply the full dose in one shot as it causes lodging, leaching, and efficiency losses.",
+      "Where stage application is listed as 'basal', it means at or before sowing/transplanting."
+    ],
+    "references": [
+      "ICAR — Handbook of Agriculture (6th Edition, 2010). Chapter on Crop Nutrition and Fertilizer Management for Wheat, Rice, Cotton, Tomato.",
+      "ICAR AICRP on Wheat and Barley: Fertilizer recommendations for wheat cultivation in India (2020 guidelines).",
+      "ICAR AICRP on Rice: Nutrient Management for Rice Production (2019).",
+      "ICAR Central Institute for Cotton Research (CICR): Package of Practices for Cotton (2018).",
+      "ICAR Indian Institute of Vegetable Research (IIVR): Recommended Package of Practices for Tomato (2017).",
+      "Soil Health Card scheme (GoI/ICAR) nutrient dose adjustment guidelines."
+    ],
+    "stage_key_alignment": "Stage keys here MUST match the 'stage' field in reference_data/gdd_base_temps.json for the same crop."
+  },
+  "wheat": {
+    "season_total": {
+      "N_kg_per_ha": 120,
+      "P2O5_kg_per_ha": 60,
+      "K2O_kg_per_ha": 40,
+      "notes": "ICAR recommendation for irrigated wheat on medium-fertility soils in northern/central India. Rain-fed wheat: 80-0-0 kg NPK/ha. High-yield target (5t/ha+): 150-75-50."
+    },
+    "stages": {
+      "germination": {
+        "N_kg_per_ha": 40,
+        "P2O5_kg_per_ha": 60,
+        "K2O_kg_per_ha": 40,
+        "application_label": "Basal (at sowing)",
+        "application_method": "Drill or broadcast + incorporate before sowing",
+        "notes": "Apply 1/3 of total N + full P2O5 + full K2O as basal dose at sowing. Full P and K basally because they are relatively immobile in soil and must be in the root zone from establishment. DAP (18:46:0) and MOP (0:0:60) are common Indian fertilizer choices.",
+        "deficiency_symptoms": "Pale green seedlings with restricted root growth indicate N deficiency. Poor root development with no other obvious symptoms may indicate P or K deficiency."
+      },
+      "seedling_emergence": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No application",
+        "notes": "Basal nutrients from sowing are sufficient. Monitor plant colour. No top-dressing needed before CRI."
+      },
+      "tillering": {
+        "N_kg_per_ha": 40,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "First top-dressing at CRI (21 DAS)",
+        "application_method": "Top-dress urea (87 kg/ha for 40 kg N) immediately before or with CRI irrigation",
+        "notes": "Crown Root Initiation (CRI, ~21 DAS) is the most important N top-dressing point. Apply 1/3 total N (40 kg N/ha = ~87 kg urea/ha) immediately before CRI irrigation so it dissolves into the soil. Late application here causes tiller reduction and yield loss.",
+        "deficiency_symptoms": "Yellowing of lower leaves progressing upward. Reduced tiller number. Pale green crop colour."
+      },
+      "stem_elongation": {
+        "N_kg_per_ha": 40,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "Second top-dressing at jointing/first node (45 DAS)",
+        "application_method": "Top-dress urea with the 45-DAS irrigation",
+        "notes": "Final 1/3 N dose at jointing (first node detectable, ~45 DAS). Late N here goes into grain protein. Some ICAR recommendations split this further into two smaller doses at tillering and jointing; the 3-split scheme shown (basal + CRI + jointing) is the most widely followed in India.",
+        "deficiency_symptoms": "Premature lower leaf senescence before heading. Poor stem strength (lodging risk)."
+      },
+      "booting": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No scheduled application",
+        "notes": "All macro-nutrient doses should be complete by jointing. Foliar urea spray (2% solution) can boost grain protein if crop appears N-deficient, but is not a substitute for proper soil application."
+      },
+      "heading": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No scheduled application",
+        "notes": "No soil N application after heading — it delays maturity and increases lodging. Foliar micronutrients (Zn, B) can be sprayed if deficiency observed."
+      },
+      "flowering_anthesis": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No scheduled macro-nutrient application",
+        "notes": "Critical stage for zinc: if Zn deficiency (white bud, khaira disease) observed, spray 0.5% ZnSO4 solution. No NPK soil application at anthesis. Monitor for powdery mildew which masks N deficiency symptoms."
+      },
+      "grain_fill_early": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No scheduled application",
+        "notes": "Grain protein % is now fixed by accumulated N. Foliar N spray (optional): 2% urea at grain set can increase protein by 0.5-1% if crop is pale. Foliar potassium (KNO3 1%) may improve starch quality if K-deficient."
+      },
+      "grain_fill_late": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No application",
+        "notes": "Any N now delays maturity. Withhold all fertilizers."
+      },
+      "ripening": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No application",
+        "notes": "Crop senescing naturally. No fertilizer. Harvest at 12-14% grain moisture."
+      }
+    }
+  },
+  "rice": {
+    "season_total": {
+      "N_kg_per_ha": 120,
+      "P2O5_kg_per_ha": 60,
+      "K2O_kg_per_ha": 60,
+      "notes": "ICAR recommendation for transplanted rice (high-yielding varieties, irrigated). Rain-fed lowland: 60-30-30. Hybrid rice: 150-75-75. Values for medium-duration HYV (120-130 days)."
+    },
+    "stages": {
+      "germination": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 60,
+        "K2O_kg_per_ha": 30,
+        "application_label": "Nursery/basal at transplanting",
+        "application_method": "Broadcast in puddled field before transplanting, incorporate into soil",
+        "notes": "Full P2O5 as basal. Half of K2O as basal. For nursery: apply 500 g N + 400 g P2O5 per 100 m2 nursery bed 5 days before sowing. ICAR rice nutrition guidelines (2019)."
+      },
+      "seedling": {
+        "N_kg_per_ha": 40,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "Basal N at transplanting (1-2 DAT)",
+        "application_method": "Broadcast urea in flooded field 1-2 days after transplanting; flood 2-3 cm",
+        "notes": "First N split (1/3 of total) applied 1-2 days after transplanting (DAT). Incorporate into mud before flooding. Lost N from flood water is the main inefficiency in rice — deep placement reduces loss. ICAR recommends neem-coated urea to reduce leaching."
+      },
+      "tillering": {
+        "N_kg_per_ha": 40,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 30,
+        "application_label": "Active tillering top-dressing (20-25 DAT)",
+        "application_method": "Broadcast in drained (not dry) field, then re-flood",
+        "notes": "Second N split (1/3) at active tillering (20-25 DAT). Remaining K2O (30 kg/ha). Drain field to shallow mud condition before broadcasting to reduce N loss, then re-flood to 3-5 cm. This is the split most commonly missed by farmers but critical for productive tiller count.",
+        "deficiency_symptoms": "Light green to yellow lower leaves (N). Purplish-brown discoloration on leaves and sheaths (P). Marginal leaf scorch progressing from tip, older leaves first (K)."
+      },
+      "panicle_initiation": {
+        "N_kg_per_ha": 40,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "Panicle Initiation top-dressing (PI stage, ~45 DAT)",
+        "application_method": "Drain field, broadcast, re-flood within 1-2 hours",
+        "notes": "Final N split (1/3) at PI — this determines spikelet number and grain-filling efficiency. Critical application: N at PI improves sink capacity (number of spikelets). ICAR neem-coated urea preferred here to slow N release across grain fill.",
+        "deficiency_symptoms": "Fewer spikelets per panicle. Pale green flag leaf at PI indicates late N deficiency."
+      },
+      "booting": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No scheduled application",
+        "notes": "All macro-nutrient doses should be complete by PI. Boron (0.2% borax spray) can improve pollen viability if deficiency is suspected."
+      },
+      "heading_flowering": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No scheduled application",
+        "notes": "No macro-nutrients at heading. Silica (SiO2) application, though not NPK, is recommended in Si-deficient soils (common after multiple rice crops) to improve disease resistance at this stage."
+      },
+      "grain_fill_milky": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No scheduled application",
+        "notes": "Foliar potassium (1% KNO3) if K deficiency signs appear (brown blotch, white tips). No soil applications."
+      },
+      "grain_fill_dough": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No application",
+        "notes": "Crop transitioning to maturity. Withhold all inputs."
+      },
+      "maturity": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No application",
+        "notes": "No inputs. Drain field 10-14 days before harvest."
+      }
+    }
+  },
+  "cotton": {
+    "season_total": {
+      "N_kg_per_ha": 180,
+      "P2O5_kg_per_ha": 90,
+      "K2O_kg_per_ha": 90,
+      "notes": "ICAR CICR recommendation for irrigated Bt cotton in black soil (vertisols), India. Rain-fed: 100-50-50. Light sandy soils: reduce to 120-60-60. Values for hybrid Bt cotton targeting 25-30 quintal/ha seed cotton."
+    },
+    "stages": {
+      "germination": {
+        "N_kg_per_ha": 60,
+        "P2O5_kg_per_ha": 90,
+        "K2O_kg_per_ha": 45,
+        "application_label": "Basal at sowing",
+        "application_method": "Apply in furrow or 5 cm beside seed row at sowing depth; cover with soil",
+        "notes": "1/3 N + full P2O5 + half K2O at sowing. P applied basally because cotton has a deep taproot and needs P throughout. Avoid direct contact of fertilizer with seed (salt burn risk). ICAR CICR Package of Practices (2018)."
+      },
+      "seedling": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No scheduled application (gap period)",
+        "notes": "Basal nutrients adequate. Seedling thinning at 15-20 DAS. Monitor for nutrient deficiency before squaring."
+      },
+      "squaring": {
+        "N_kg_per_ha": 60,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 45,
+        "application_label": "First top-dressing at 45-50 DAS (square initiation)",
+        "application_method": "Band place 5 cm from plant base, irrigate immediately after",
+        "notes": "Second N split (1/3) and second K split at square initiation. Boron (1 kg/ha borax or 0.2% foliar) recommended here to prevent square shedding — boron is critical for pollen tube growth and square retention in cotton. ICAR CICR (2018).",
+        "deficiency_symptoms": "Square shedding with no pest cause = boron deficiency. Yellow leaf margin = K deficiency. Pale leaves = N."
+      },
+      "flowering": {
+        "N_kg_per_ha": 60,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "Second top-dressing at first bloom (70-75 DAS)",
+        "application_method": "Band place + irrigate immediately",
+        "notes": "Final N split (1/3) at first bloom. This N feeds the grain fill period through boll development. Foliar 2% urea spray (1-2 sprays during peak boll period) can supplement if deficit seen. ICAR CICR (2018).",
+        "deficiency_symptoms": "Reduced boll set, pale upper leaves, premature leaf drop = late-season N deficiency."
+      },
+      "boll_development": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No scheduled macro application",
+        "notes": "If late-season N deficiency: foliar 2% urea (2-3 sprays at 7-day intervals, stopping 4 weeks before harvest). Foliar K (1% KNO3) if boll retention drops. Ethephon (0.04%) spray at 70% boll opening can accelerate final boll opening."
+      },
+      "boll_opening": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No application",
+        "notes": "Withhold all inputs for quality picking. Any N application now delays maturity and darkens lint."
+      },
+      "maturity": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No application",
+        "notes": "Harvest season. No inputs."
+      }
+    }
+  },
+  "tomato": {
+    "season_total": {
+      "N_kg_per_ha": 200,
+      "P2O5_kg_per_ha": 200,
+      "K2O_kg_per_ha": 200,
+      "notes": "ICAR IIVR recommendation for transplanted tomato on sandy loam / red laterite soils in India, targeting 80-100 t/ha fresh fruit. High P and K because tomato is a heavy K feeder and P-hungry at transplant establishment. K2O can be split 50% basal + 50% during fruit development for efficiency. Adjust with Soil Health Card data."
+    },
+    "stages": {
+      "germination": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "Nursery (not applied to main field)",
+        "notes": "Nursery: 5 kg N + 4 kg P2O5 per 100 m2. Main field: no fertilizer before transplanting (apply basal at transplanting). ICAR IIVR (2017)."
+      },
+      "seedling": {
+        "N_kg_per_ha": 50,
+        "P2O5_kg_per_ha": 200,
+        "K2O_kg_per_ha": 100,
+        "application_label": "Basal at transplanting",
+        "application_method": "Incorporate into beds before transplanting; drip fertigated systems split further",
+        "notes": "Full P2O5 as basal (200 kg/ha) — tomato has very high P demand at establishment. Half K2O (100 kg/ha) basally. First N split (50 kg/ha = 25%) at transplanting as starter dose. Drip-fertigated crops should split P over 3-4 applications for efficiency. ICAR IIVR (2017).",
+        "deficiency_symptoms": "Purple discoloration of leaves and stems = P deficiency. Very common in acid soils."
+      },
+      "vegetative": {
+        "N_kg_per_ha": 50,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 50,
+        "application_label": "First top-dressing at 20-25 DAT",
+        "application_method": "Ring application around plants or fertigation through drip",
+        "notes": "Second N split (50 kg) + K split (50 kg/ha K2O) at 20-25 DAT. Calcium nitrate preferred over urea for N to simultaneously address Ca demand and reduce BER risk. ICAR IIVR (2017)."
+      },
+      "flowering": {
+        "N_kg_per_ha": 50,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "Second top-dressing at first flower (40-45 DAT)",
+        "application_method": "Fertigation or soil application",
+        "notes": "Third N split (50 kg) at first flower/truss visible. This N goes into fruit set and early fruit fill. Boron (0.2% borax foliar) at 10% and 50% flowering to improve fruit set. ICAR IIVR (2017).",
+        "deficiency_symptoms": "Blossom drop without pest cause often linked to B or Ca deficiency compounded by water stress. N deficiency at flowering reduces fruit set."
+      },
+      "fruit_set": {
+        "N_kg_per_ha": 25,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 25,
+        "application_label": "Third top-dressing at fruit set (55-60 DAT)",
+        "application_method": "Fertigation preferred to avoid root disturbance",
+        "notes": "Supplementary N + K as the crop transitions to heavy fruit demand. Calcium (CaNO3 0.5%) foliar spray 2-3 times at 7-day intervals is critical here to prevent Blossom End Rot — soil Ca is adequate in most Indian soils but Ca transport is water-dependent; any water stress under heat blocks Ca movement. ICAR IIVR (2017).",
+        "deficiency_symptoms": "Blossom End Rot (brown-black leathery patch at fruit base) = Ca immobility under water stress (not soil Ca shortage)."
+      },
+      "fruit_development": {
+        "N_kg_per_ha": 25,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 25,
+        "application_label": "Final split at fruit enlargement (70-75 DAT)",
+        "application_method": "Fertigation; reduce after colour change begins",
+        "notes": "Final N + K splits. K2O at this stage improves colour, lycopene content and skin firmness. Foliar 0.5% KNO3 (2 sprays, 10 days apart) improves fruit quality and shelf life. ICAR IIVR (2017)."
+      },
+      "ripening": {
+        "N_kg_per_ha": 0,
+        "P2O5_kg_per_ha": 0,
+        "K2O_kg_per_ha": 0,
+        "application_label": "No application",
+        "notes": "Withhold N — excess N at ripening causes green shoulders and poor colour. Potassium (0.5% foliar KNO3 or KCl) in early ripening can still improve colour and shelf life if K was insufficient during development. Harvest at 70-80% colour change for maximum shelf life."
+      }
+    }
+  }
+}

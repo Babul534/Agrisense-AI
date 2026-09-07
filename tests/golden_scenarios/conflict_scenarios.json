@@ -1,0 +1,140 @@
+[
+  {
+    "scenario_id": "irrigation_vs_rain_contradiction",
+    "title": "Irrigation vs Incoming Rain Direct Contradiction",
+    "description": "Soil & Crop Health Agent recommends immediate irrigation due to low soil moisture, but Weather Forecast predicts 15mm of rain with 85% probability within 12 hours.",
+    "conflict_type": "direct_contradiction",
+    "expected_conflict_detected": true,
+    "expected_conflicting_agents": ["soil_crop_health", "weather_context"],
+    "expected_resolution_tier": 2,
+    "confidence_threshold": 0.70,
+    "agent_outputs": {
+      "soil_crop_health": {
+        "crop_type": "tomato",
+        "current_stage": "flowering",
+        "primary_action": "irrigate",
+        "urgency": "high",
+        "soil_moisture_mm": 22.0,
+        "reasoning": "Available soil moisture is 22 mm, approaching root-zone depletion threshold. Immediate irrigation of 30 mm is essential during flowering to avoid blossom drop.",
+        "recommendations": [
+          "Irrigate field with 30 mm water today to prevent flowering-stage moisture deficit.",
+          "Check root zone infiltration depth 6 hours after irrigation."
+        ],
+        "data_freshness": {
+          "fetched_at": "2026-09-07T10:00:00Z",
+          "ttl_seconds": 86400,
+          "is_stale": false
+        }
+      },
+      "weather_context": {
+        "precipitation_mm": 15.0,
+        "precipitation_probability_pct": 85.0,
+        "forecast_window_hours": 12,
+        "forecast_confidence": 0.85,
+        "weather_description": "Heavy convective rain and thundershowers",
+        "data_freshness": {
+          "fetched_at": "2026-09-07T10:30:00Z",
+          "ttl_seconds": 3600,
+          "is_stale": false
+        }
+      },
+      "risk_yield_impact": {
+        "disease_type": "late_blight",
+        "risk": {
+          "risk_level": "low",
+          "favourable_conditions": false
+        },
+        "yield_impact": {
+          "economic_impact": "low"
+        },
+        "statement": "Current late blight risk is low with no immediate chemical intervention required.",
+        "data_freshness": {
+          "fetched_at": "2026-09-07T10:00:00Z",
+          "ttl_seconds": 21600,
+          "is_stale": false
+        }
+      },
+      "market_economic": {
+        "crop_type": "tomato",
+        "top_scheme_names": ["PMFBY", "YSR Free Crop Insurance"],
+        "advisory": "Tomato prices are stable at Rs 1,400/quintal in local mandis. PMFBY coverage is active.",
+        "data_freshness": {
+          "fetched_at": "2026-09-07T10:00:00Z",
+          "ttl_seconds": 86400,
+          "is_stale": false
+        }
+      }
+    }
+  },
+  {
+    "scenario_id": "fertilizer_vs_price_dip_competition",
+    "title": "Fertilizer Application vs Market Price Dip Resource Competition",
+    "description": "Soil & Crop Health Agent recommends urgent top-dress fertilizer application during critical flowering stage, while Market & Economic Advisory notes a temporary mandi price drop suggesting cash conservation.",
+    "conflict_type": "resource_competition",
+    "expected_conflict_detected": true,
+    "expected_conflicting_agents": ["soil_crop_health", "market_economic"],
+    "expected_resolution_tier": 1,
+    "confidence_threshold": 0.70,
+    "agent_outputs": {
+      "soil_crop_health": {
+        "crop_type": "tomato",
+        "current_stage": "flowering",
+        "primary_action": "fertilise",
+        "urgency": "high",
+        "nutrient": {
+          "deficiency": "N",
+          "N_kg_per_ha": 40.0
+        },
+        "reasoning": "Crop is at peak flowering with nitrogen deficiency (tested soil N: 140 kg/ha vs 280 kg/ha threshold). Top-dress application of 40 kg N/ha is critical this week; missing this narrow phenological window causes irreversible flower abortion and severe yield loss.",
+        "recommendations": [
+          "Apply 40 kg N/ha top-dress urea immediately to support flower set.",
+          "Split application in two doses if soil is sandy."
+        ],
+        "data_freshness": {
+          "fetched_at": "2026-09-07T10:00:00Z",
+          "ttl_seconds": 86400,
+          "is_stale": false
+        }
+      },
+      "market_economic": {
+        "crop_type": "tomato",
+        "primary_advisory": "conserve_cash",
+        "advisory": "Wholesale tomato mandi prices plunged by 35% this week to Rs 750/quintal due to temporary glut. Farmers are advised to conserve operating cash, defer non-essential farm expenditure, and delay input purchases until market prices stabilize.",
+        "market_trend": "sharp_price_dip",
+        "top_scheme_names": ["PM-KISAN", "PMFBY"],
+        "data_freshness": {
+          "fetched_at": "2026-09-07T10:00:00Z",
+          "ttl_seconds": 86400,
+          "is_stale": false
+        }
+      },
+      "weather_context": {
+        "precipitation_mm": 0.0,
+        "precipitation_probability_pct": 10.0,
+        "forecast_confidence": 0.90,
+        "weather_description": "Clear and dry",
+        "data_freshness": {
+          "fetched_at": "2026-09-07T10:00:00Z",
+          "ttl_seconds": 3600,
+          "is_stale": false
+        }
+      },
+      "risk_yield_impact": {
+        "disease_type": "late_blight",
+        "risk": {
+          "risk_level": "moderate",
+          "favourable_conditions": false
+        },
+        "yield_impact": {
+          "economic_impact": "medium"
+        },
+        "statement": "Moderate disease risk present; monitor lower canopy closely.",
+        "data_freshness": {
+          "fetched_at": "2026-09-07T10:00:00Z",
+          "ttl_seconds": 21600,
+          "is_stale": false
+        }
+      }
+    }
+  }
+]

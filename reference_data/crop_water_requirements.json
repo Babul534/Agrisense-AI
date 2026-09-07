@@ -1,0 +1,306 @@
+{
+  "_metadata": {
+    "description": "Stage-wise crop water requirements (evapotranspiration, mm/day) for major Indian crops. Stage Kc coefficients are from FAO Irrigation and Drainage Paper No. 56 (Allen et al., 1998), the definitive international reference for crop water requirements. ET0 is computed externally (Open-Meteo supplies daily ET0); this table provides the crop coefficient Kc per phenological stage so that ETc = Kc * ET0.",
+    "units": {
+      "kc": "Dimensionless crop coefficient (FAO-56). Multiply by reference ET0 (mm/day) to get crop evapotranspiration ETc.",
+      "water_need_mm_per_day": "Indicative range of crop water use (mm/day) at this stage under Indian semi-arid conditions, assuming ET0 of 5-7 mm/day. Use Kc * actual ET0 for site-specific values.",
+      "season_fraction_pct": "Approximate % of the crop season this stage occupies — used to estimate total water need for the stage.",
+      "total_season_water_mm": "Approximate total seasonal water requirement (mm) across all stages under Indian conditions."
+    },
+    "references": [
+      "FAO Irrigation and Drainage Paper No. 56: Crop Evapotranspiration — Guidelines for Computing Crop Water Requirements. Allen R.G., Pereira L.S., Raes D., Smith M. (1998). Table 12 (single Kc values by crop and stage).",
+      "FAO Paper No. 24: Crop Water Requirements. Doorenbos J. & Pruitt W.O. (1977). — foundational Kc data for tropical crops.",
+      "ICAR All India Coordinated Research Project on Water Management, Hyderabad. Stage-wise Kc recommendations for wheat, rice, cotton and tomato under Indian agroclimatic zones.",
+      "Doorenbos J. & Kassam A.H. (1979). Yield response to water. FAO Irrigation and Drainage Paper No. 33."
+    ],
+    "stage_key_alignment": "Stage keys here MUST match the 'stage' field in reference_data/gdd_base_temps.json for the same crop."
+  },
+  "wheat": {
+    "total_season_water_mm": 450,
+    "notes": "Wheat is a rabi (winter) crop in India. Critical water-stress stages are crown root initiation (early tillering) and flowering/anthesis. FAO-56 Table 12 lists wheat Kc_ini=0.3, Kc_mid=1.15, Kc_end=0.25.",
+    "stages": {
+      "germination": {
+        "kc": 0.30,
+        "water_need_mm_per_day": "1.5-2.1",
+        "season_fraction_pct": 10,
+        "stress_sensitivity": "low",
+        "irrigation_priority": "moderate — maintain adequate soil moisture for uniform emergence",
+        "notes": "Low ET demand. One pre-sowing irrigation (200 mm) + one post-sowing light irrigation if dry. FAO-56 Kc_ini = 0.30."
+      },
+      "seedling_emergence": {
+        "kc": 0.50,
+        "water_need_mm_per_day": "2.5-3.5",
+        "season_fraction_pct": 8,
+        "stress_sensitivity": "low-moderate",
+        "irrigation_priority": "moderate",
+        "notes": "Crown root initiation begins; moisture stress here permanently reduces tiller number. FAO-56 Kc mid-development ~0.50."
+      },
+      "tillering": {
+        "kc": 0.75,
+        "water_need_mm_per_day": "3.8-5.3",
+        "season_fraction_pct": 15,
+        "stress_sensitivity": "high — crown root initiation (CRI) is the most critical irrigation point for wheat",
+        "irrigation_priority": "high — first irrigation at 21 DAS (CRI stage) is non-negotiable for yield",
+        "notes": "CRI irrigation (21 DAS) should deliver ~40-50 mm. Water stress at this stage reduces effective tiller number by 20-30% (ICAR, 2018). FAO-56 Kc ~0.75."
+      },
+      "stem_elongation": {
+        "kc": 1.05,
+        "water_need_mm_per_day": "5.3-7.4",
+        "season_fraction_pct": 15,
+        "stress_sensitivity": "moderate-high",
+        "irrigation_priority": "high — second scheduled irrigation at ~45 DAS",
+        "notes": "Rapid stem growth; water needed for internode elongation. FAO-56 Kc mid ~1.05-1.15."
+      },
+      "booting": {
+        "kc": 1.15,
+        "water_need_mm_per_day": "5.8-8.1",
+        "season_fraction_pct": 10,
+        "stress_sensitivity": "very high — stress reduces spikelet fertility",
+        "irrigation_priority": "critical — flag leaf to boot irrigation essential",
+        "notes": "Peak Kc. Stress between flag-leaf emergence and anthesis causes spikelet sterility. FAO-56 Kc_mid = 1.15."
+      },
+      "heading": {
+        "kc": 1.15,
+        "water_need_mm_per_day": "5.8-8.1",
+        "season_fraction_pct": 8,
+        "stress_sensitivity": "very high",
+        "irrigation_priority": "critical",
+        "notes": "Ear emergence. Maintain at peak Kc. FAO-56 Kc_mid = 1.15."
+      },
+      "flowering_anthesis": {
+        "kc": 1.10,
+        "water_need_mm_per_day": "5.5-7.7",
+        "season_fraction_pct": 5,
+        "stress_sensitivity": "very high — pollen viability drops sharply under drought",
+        "irrigation_priority": "critical — light irrigation (30-40 mm) if no rain in 10 days",
+        "notes": "Anthesis irrigation. Stress reduces grain number per spike. Do NOT irrigate during anthesis itself (wind + wet pollen = poor set); irrigate just before or just after. FAO-56 Kc slightly below peak ~1.10."
+      },
+      "grain_fill_early": {
+        "kc": 0.95,
+        "water_need_mm_per_day": "4.8-6.7",
+        "season_fraction_pct": 15,
+        "stress_sensitivity": "high — grain size and final weight determined here",
+        "irrigation_priority": "high — milk stage irrigation (one at ~90-100 DAS)",
+        "notes": "Endosperm filling. Stress shrivels grain. FAO-56 Kc begins declining from mid ~0.95."
+      },
+      "grain_fill_late": {
+        "kc": 0.65,
+        "water_need_mm_per_day": "3.3-4.6",
+        "season_fraction_pct": 10,
+        "stress_sensitivity": "moderate — avoid over-irrigation which delays maturity",
+        "irrigation_priority": "low-moderate — one dough-stage irrigation if dry (120-130 DAS)",
+        "notes": "Starch consolidation. Over-irrigation causes lodging. FAO-56 Kc declining ~0.65."
+      },
+      "ripening": {
+        "kc": 0.25,
+        "water_need_mm_per_day": "1.3-1.8",
+        "season_fraction_pct": 4,
+        "stress_sensitivity": "low — crop completing natural senescence",
+        "irrigation_priority": "none — withhold water 15 days before harvest to aid grain hardening",
+        "notes": "Final maturation. No irrigation needed. FAO-56 Kc_end = 0.25."
+      }
+    }
+  },
+  "rice": {
+    "total_season_water_mm": 1200,
+    "notes": "Transplanted rice is the most water-intensive staple. Paddy cultivation requires standing water (30-50 mm depth) through most of the season. Alternate Wetting and Drying (AWD) can save 15-30% water with no yield loss (IRRI, 2019). FAO-56 Table 12: Kc_ini=1.05, Kc_mid=1.20, Kc_end=0.90-1.05.",
+    "stages": {
+      "germination": {
+        "kc": 1.05,
+        "water_need_mm_per_day": "5.3-7.4",
+        "season_fraction_pct": 8,
+        "stress_sensitivity": "high — dry seed-bed causes poor establishment",
+        "irrigation_priority": "critical — maintain 2-5 cm standing water for direct-seeded; nursery irrigation for transplanted",
+        "notes": "Nursery beds require saturated but not ponded soil. Direct-seeded: maintain shallow ponding. FAO-56 Kc_ini = 1.05."
+      },
+      "seedling": {
+        "kc": 1.05,
+        "water_need_mm_per_day": "5.3-7.4",
+        "season_fraction_pct": 10,
+        "stress_sensitivity": "high",
+        "irrigation_priority": "critical",
+        "notes": "Nursery stage (before transplanting). Transplanting shock is reduced with adequate water. FAO-56 Kc = 1.05."
+      },
+      "tillering": {
+        "kc": 1.15,
+        "water_need_mm_per_day": "5.8-8.1",
+        "season_fraction_pct": 25,
+        "stress_sensitivity": "moderate — mild stress can actually increase productive tiller ratio (AWD viable)",
+        "irrigation_priority": "high — maintain 5-10 cm ponding; AWD applicable (drain to -15 cm soil pore water pressure)",
+        "notes": "Longest stage. AWD (Alternate Wetting and Drying) reduces water use by 15-30% here with no yield penalty. IRRI AWD protocol: refill when soil cracks or piezometer reads -15 cm. FAO-56 Kc ~1.15."
+      },
+      "panicle_initiation": {
+        "kc": 1.20,
+        "water_need_mm_per_day": "6.0-8.4",
+        "season_fraction_pct": 10,
+        "stress_sensitivity": "very high — panicle size and spikelet number fixed here",
+        "irrigation_priority": "critical — must maintain ponding; AWD suspended from PI to heading",
+        "notes": "Peak water demand begins. Drought at PI reduces spikelet number by up to 40% (IRRI, 2019). Ponding mandatory. FAO-56 Kc_mid = 1.20."
+      },
+      "booting": {
+        "kc": 1.20,
+        "water_need_mm_per_day": "6.0-8.4",
+        "season_fraction_pct": 8,
+        "stress_sensitivity": "very high",
+        "irrigation_priority": "critical",
+        "notes": "Maintain 5-10 cm water depth. Pollen mother cell formation; any stress is permanent. FAO-56 Kc_mid = 1.20."
+      },
+      "heading_flowering": {
+        "kc": 1.20,
+        "water_need_mm_per_day": "6.0-8.4",
+        "season_fraction_pct": 8,
+        "stress_sensitivity": "critical — even 1 day of drought during anthesis causes 20-30% spikelet sterility",
+        "irrigation_priority": "critical — never allow water stress from heading to 10 days post-anthesis",
+        "notes": "Most drought-sensitive point in rice. A single day of water deficit can cause 20-30% sterility (IRRI). FAO-56 Kc_mid = 1.20."
+      },
+      "grain_fill_milky": {
+        "kc": 1.10,
+        "water_need_mm_per_day": "5.5-7.7",
+        "season_fraction_pct": 12,
+        "stress_sensitivity": "high — grain weight determined",
+        "irrigation_priority": "high — maintain shallow ponding (2-5 cm) or saturated soil",
+        "notes": "Starch accumulation in endosperm. Maintain at least saturated soil. FAO-56 Kc slightly below peak ~1.10."
+      },
+      "grain_fill_dough": {
+        "kc": 0.95,
+        "water_need_mm_per_day": "4.8-6.7",
+        "season_fraction_pct": 8,
+        "stress_sensitivity": "moderate",
+        "irrigation_priority": "moderate — begin drawing down water",
+        "notes": "Starch consolidation. Begin reducing water for field drainage. FAO-56 Kc_end begins falling ~0.95."
+      },
+      "maturity": {
+        "kc": 0.90,
+        "water_need_mm_per_day": "4.5-6.3",
+        "season_fraction_pct": 11,
+        "stress_sensitivity": "low — begin draining 10-14 days before harvest",
+        "irrigation_priority": "none — drain field 10-14 days before harvest for soil firmness and combines",
+        "notes": "Field should be drained 10-14 days before harvest. FAO-56 Kc_end = 0.90-1.05."
+      }
+    }
+  },
+  "cotton": {
+    "total_season_water_mm": 700,
+    "notes": "Cotton has a long season and deep rooting system. Critical stress periods are squaring (square abortion risk) and boll development. Excessive water at squaring causes rank growth and boll shedding. FAO-56 Table 12: Kc_ini=0.35, Kc_mid=1.15-1.20, Kc_end=0.70.",
+    "stages": {
+      "germination": {
+        "kc": 0.35,
+        "water_need_mm_per_day": "1.8-2.5",
+        "season_fraction_pct": 5,
+        "stress_sensitivity": "high — soil temperature and moisture determine stand establishment",
+        "irrigation_priority": "high — one pre-sowing irrigation essential; avoid crusting post-emergence",
+        "notes": "Germination requires soil temp >18°C. One pre-plant irrigation of ~60-80 mm. Avoid heavy post-sowing irrigation that causes soil crusting. FAO-56 Kc_ini = 0.35."
+      },
+      "seedling": {
+        "kc": 0.50,
+        "water_need_mm_per_day": "2.5-3.5",
+        "season_fraction_pct": 12,
+        "stress_sensitivity": "moderate",
+        "irrigation_priority": "moderate — light irrigation every 15-20 days",
+        "notes": "Taproot developing. Moderate water. Avoid waterlogging. FAO-56 Kc early-development ~0.50."
+      },
+      "squaring": {
+        "kc": 0.85,
+        "water_need_mm_per_day": "4.3-6.0",
+        "season_fraction_pct": 18,
+        "stress_sensitivity": "high — square shedding increases sharply under drought",
+        "irrigation_priority": "high — 40-50 mm every 10-12 days; avoid excess which causes rank vegetative growth",
+        "notes": "Square (flower bud) initiation. Water stress causes square abortion. Excess water causes excessive vegetative growth at the expense of fruiting. FAO-56 Kc ~0.85."
+      },
+      "flowering": {
+        "kc": 1.15,
+        "water_need_mm_per_day": "5.8-8.1",
+        "season_fraction_pct": 15,
+        "stress_sensitivity": "very high — peak water demand; bloom abortion under stress",
+        "irrigation_priority": "critical — peak water period; 50-60 mm every 8-10 days",
+        "notes": "Peak Kc. Each bloom lasts one day; water stress causes boll shedding. Most productive period in terms of yield building. FAO-56 Kc_mid = 1.15-1.20."
+      },
+      "boll_development": {
+        "kc": 1.10,
+        "water_need_mm_per_day": "5.5-7.7",
+        "season_fraction_pct": 25,
+        "stress_sensitivity": "very high — boll weight and fibre quality depend on consistent moisture",
+        "irrigation_priority": "critical — most important stage for lint yield; 50-60 mm every 10-12 days",
+        "notes": "Fibre elongation then thickening. Drought shortens fibre length. Over-irrigation causes boll rot (Boll Rot Disease). FAO-56 Kc ~1.10."
+      },
+      "boll_opening": {
+        "kc": 0.80,
+        "water_need_mm_per_day": "4.0-5.6",
+        "season_fraction_pct": 12,
+        "stress_sensitivity": "low-moderate — reduce irrigation to facilitate opening and prevent disease",
+        "irrigation_priority": "low — reduce sharply; excess moisture causes boll rot and stains lint",
+        "notes": "Begin tapering irrigation. Dry conditions improve fibre colour and ease picking. FAO-56 Kc declining ~0.80."
+      },
+      "maturity": {
+        "kc": 0.70,
+        "water_need_mm_per_day": "3.5-4.9",
+        "season_fraction_pct": 13,
+        "stress_sensitivity": "low",
+        "irrigation_priority": "none — withhold water for final maturation and picking",
+        "notes": "Final maturation. No irrigation. FAO-56 Kc_end = 0.70."
+      }
+    }
+  },
+  "tomato": {
+    "total_season_water_mm": 600,
+    "notes": "Tomato is highly sensitive to water stress and waterlogging. Deficit irrigation at fruit set and early development causes blossom end rot (calcium deficiency under stress). Drip irrigation strongly recommended. FAO-56 Table 12: Kc_ini=0.60, Kc_mid=1.15, Kc_end=0.70-0.90.",
+    "stages": {
+      "germination": {
+        "kc": 0.60,
+        "water_need_mm_per_day": "3.0-4.2",
+        "season_fraction_pct": 8,
+        "stress_sensitivity": "moderate — uniform moisture needed for germination",
+        "irrigation_priority": "high — maintain moist but not waterlogged seed-bed; 2-3 light irrigations",
+        "notes": "Nursery or direct: maintain 70% field capacity. Drip or overhead mist. FAO-56 Kc_ini = 0.60."
+      },
+      "seedling": {
+        "kc": 0.70,
+        "water_need_mm_per_day": "3.5-4.9",
+        "season_fraction_pct": 12,
+        "stress_sensitivity": "moderate",
+        "irrigation_priority": "moderate — establish root system; light irrigations every 4-5 days",
+        "notes": "Transplant establishment phase. FAO-56 Kc ~0.70."
+      },
+      "vegetative": {
+        "kc": 0.90,
+        "water_need_mm_per_day": "4.5-6.3",
+        "season_fraction_pct": 18,
+        "stress_sensitivity": "moderate",
+        "irrigation_priority": "moderate-high — canopy expansion requires steady moisture; every 5-7 days",
+        "notes": "Rapid canopy development. Consistent moisture promotes leaf area index. FAO-56 Kc mid-development ~0.90."
+      },
+      "flowering": {
+        "kc": 1.10,
+        "water_need_mm_per_day": "5.5-7.7",
+        "season_fraction_pct": 12,
+        "stress_sensitivity": "very high — water deficit causes blossom drop; excess causes pollen failure",
+        "irrigation_priority": "critical — maintain 70-80% field capacity; avoid wetting foliage (fungal risk)",
+        "notes": "Even mild stress drops flowers. High temperature (>32°C night) + water stress = severe blossom drop. Drip irrigation ideal. FAO-56 Kc ~1.10."
+      },
+      "fruit_set": {
+        "kc": 1.15,
+        "water_need_mm_per_day": "5.8-8.1",
+        "season_fraction_pct": 12,
+        "stress_sensitivity": "critical — blossom end rot (BER) caused by Ca deficiency triggered by irregular watering",
+        "irrigation_priority": "critical — most uniform irrigation needed; any fluctuation causes BER",
+        "notes": "Peak Kc. Cell division determines final fruit size. Irregular moisture causes Blossom End Rot — Ca cannot be translocated under water stress. FAO-56 Kc_mid = 1.15."
+      },
+      "fruit_development": {
+        "kc": 1.10,
+        "water_need_mm_per_day": "5.5-7.7",
+        "season_fraction_pct": 20,
+        "stress_sensitivity": "high — cracking common after irrigation following dry period",
+        "irrigation_priority": "high — consistent; avoid sudden re-wetting after dry spell which causes cracking",
+        "notes": "Fruit enlargement. Irregular irrigation causes fruit cracking as cell walls cannot expand quickly after sudden water uptake. FAO-56 Kc ~1.10."
+      },
+      "ripening": {
+        "kc": 0.80,
+        "water_need_mm_per_day": "4.0-5.6",
+        "season_fraction_pct": 18,
+        "stress_sensitivity": "low-moderate — reduce water to concentrate sugars and improve shelf life",
+        "irrigation_priority": "low — reduce to 50-60% field capacity to improve fruit quality and shelf life",
+        "notes": "Reducing irrigation slightly improves lycopene content and shelf life. FAO-56 Kc_end = 0.70-0.90."
+      }
+    }
+  }
+}

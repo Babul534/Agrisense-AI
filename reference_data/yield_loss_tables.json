@@ -1,0 +1,142 @@
+{
+  "_metadata": {
+    "description": "Stage-wise yield-loss estimates for major fungal and pest risks, by disease severity and crop growth stage. ALL VALUES ARE ESTIMATES derived from peer-reviewed agronomic literature. They represent typical ranges from published field trials and must NOT be presented to farmers as precision forecasts. Confidence intervals are wide — these are indicative ranges to support 'high/medium/low economic impact' categorisation, not exact predictions.",
+    "units": {
+      "yield_loss_pct": "Percent reduction in marketable yield relative to a disease-free control. Range given as [min, max] from published literature.",
+      "confidence": "Qualitative confidence in the estimate: 'high' = multiple consistent studies, 'medium' = limited studies or high variability, 'low' = single study or extrapolation."
+    },
+    "important_disclaimer": "ESTIMATES ONLY. These figures are drawn from published research under specific trial conditions that may not match a given farm's situation. Actual losses vary with cultivar susceptibility, management quality, local pathotype, and weather. Never present these as guaranteed loss predictions.",
+    "references": [
+      "Fry W.E. (1977). BLITECAST: A computerised forecast of potato late blight. Plant Disease Reporter 61:737-740.",
+      "Hyre R.A. (1954). Progress in forecasting late blight of potato and tomato. Plant Disease Reporter 38:245-253.",
+      "Garrett K.A. et al. (2009). Yield loss due to late blight. Phytopathology review.",
+      "Savary S. et al. (2019). The global burden of pathogens and pests on major food crops. Nature Ecology & Evolution 3:430-439. [Rice blast, wheat rust, cotton bollworm, late blight loss ranges]",
+      "Pande S. et al. (2010). Foliar diseases of chickpea. ICRISAT. [Generic Alternaria/fungal loss table]",
+      "CABI Crop Protection Compendium. Yield loss data for Phytophthora infestans, Alternaria spp., Helicoverpa armigera.",
+      "ICAR-CIMAP, ICAR-CICR, ICAR-IARI published crop loss appraisal reports (2015-2022).",
+      "Oerke E.C. (2006). Crop losses to pests. Journal of Agricultural Science 144:31-43."
+    ],
+    "severity_definitions": {
+      "trace":    "Lesions on <5% leaf area. Early detection; no economic threshold reached.",
+      "low":      "5-25% leaf area affected OR <10% plant population showing symptoms.",
+      "moderate": "25-50% leaf area affected OR 10-30% plant population showing symptoms.",
+      "high":     "50-75% leaf area affected OR 30-60% plant population showing symptoms.",
+      "severe":   ">75% leaf area affected OR >60% population affected; epidemic conditions."
+    }
+  },
+  "late_blight": {
+    "pathogen": "Phytophthora infestans",
+    "primary_hosts": ["potato", "tomato"],
+    "risk_model": "Smith Period / BLITECAST",
+    "notes": "Late blight is the most economically destructive disease globally for potato and tomato. Irish Famine pathogen. Epidemics can cause 100% loss in 2 weeks under favourable conditions. BLITECAST is the reference forecast model.",
+    "stages": {
+      "germination":       { "yield_loss_pct": [0, 5],   "confidence": "high",   "notes": "Pre-emergence; minimal foliar impact. Seed-piece infection possible." },
+      "seedling":          { "yield_loss_pct": [5, 20],  "confidence": "high",   "notes": "High susceptibility. Damping off possible in wet soils." },
+      "vegetative":        { "yield_loss_pct": [10, 40], "confidence": "high",   "notes": "Foliage loss reduces photosynthetic area; tuber/fruit set impacted." },
+      "flowering":         { "yield_loss_pct": [20, 60], "confidence": "high",   "notes": "Critical stage. Defoliation at flowering severely reduces yield potential." },
+      "fruit_set":         { "yield_loss_pct": [30, 70], "confidence": "high",   "notes": "Blight spread to fruit/tubers begins. Catastrophic losses possible." },
+      "fruit_development": { "yield_loss_pct": [20, 50], "confidence": "medium", "notes": "Fruit already set; loss from direct fruit infection and premature senescence." },
+      "ripening":          { "yield_loss_pct": [5, 20],  "confidence": "medium", "notes": "Storage rot risk from tuber/fruit blight persists post-harvest." }
+    },
+    "severity_multipliers": {
+      "trace":    0.10,
+      "low":      0.30,
+      "moderate": 0.60,
+      "high":     0.85,
+      "severe":   1.00
+    }
+  },
+  "wheat_rust": {
+    "pathogen": "Puccinia striiformis (yellow/stripe rust), Puccinia triticina (leaf rust), Puccinia graminis (stem rust)",
+    "primary_hosts": ["wheat"],
+    "notes": "Wheat rusts are major global threats. Yellow rust (stripe rust) is the most yield-limiting in cooler Indian wheat belts (Himachal, Punjab hills); leaf rust is dominant in plains. Savary et al. (2019) estimated global wheat loss to rusts at 6.2% on average.",
+    "stages": {
+      "germination":       { "yield_loss_pct": [0, 2],   "confidence": "high",   "notes": "No rust infection at germination." },
+      "seedling_emergence":{ "yield_loss_pct": [2, 10],  "confidence": "medium", "notes": "Seedling blight from seed-borne rust." },
+      "tillering":         { "yield_loss_pct": [5, 20],  "confidence": "high",   "notes": "Early tiller infection reduces productive tiller number." },
+      "stem_elongation":   { "yield_loss_pct": [10, 35], "confidence": "high",   "notes": "Stem rust begins; photosynthate diversion to pustules." },
+      "booting":           { "yield_loss_pct": [20, 50], "confidence": "high",   "notes": "Flag leaf and boot infection. Most critical window." },
+      "heading":           { "yield_loss_pct": [25, 60], "confidence": "high",   "notes": "Ear infection reduces spikelet fertility and grain number." },
+      "flowering_anthesis":{ "yield_loss_pct": [20, 55], "confidence": "high",   "notes": "Grain set reduced. Pollen contamination." },
+      "grain_fill_early":  { "yield_loss_pct": [15, 40], "confidence": "high",   "notes": "Grain shrivelling from premature senescence." },
+      "grain_fill_late":   { "yield_loss_pct": [5, 15],  "confidence": "medium", "notes": "Starch already accumulated; limited further impact." },
+      "ripening":          { "yield_loss_pct": [0, 5],   "confidence": "low",    "notes": "Minimal at full maturity." }
+    },
+    "severity_multipliers": {
+      "trace":    0.05,
+      "low":      0.25,
+      "moderate": 0.55,
+      "high":     0.80,
+      "severe":   1.00
+    }
+  },
+  "rice_blast": {
+    "pathogen": "Magnaporthe oryzae",
+    "primary_hosts": ["rice"],
+    "notes": "Rice blast is the most important disease of rice worldwide. Neck blast (panicle infection at heading) is the most yield-limiting form. Savary et al. (2019) estimated global rice loss to blast at 13.5%.",
+    "stages": {
+      "germination":       { "yield_loss_pct": [0, 5],   "confidence": "high",   "notes": "Seed-borne blast causes poor germination." },
+      "seedling":          { "yield_loss_pct": [5, 20],  "confidence": "high",   "notes": "Leaf blast in nursery. Transplanting shock worsens." },
+      "tillering":         { "yield_loss_pct": [5, 25],  "confidence": "high",   "notes": "Leaf blast reduces LAI. Tiller infections lower productive tillers." },
+      "panicle_initiation":{ "yield_loss_pct": [10, 30], "confidence": "high",   "notes": "Node blast begins; infected nodes collapse (neck-like)." },
+      "booting":           { "yield_loss_pct": [20, 50], "confidence": "high",   "notes": "Boot infection = total sterility of panicle if severe." },
+      "heading_flowering": { "yield_loss_pct": [30, 80], "confidence": "high",   "notes": "Neck blast at heading is the most devastating form. 80% loss documented in severe epidemics." },
+      "grain_fill_milky":  { "yield_loss_pct": [15, 40], "confidence": "high",   "notes": "Sheath rot and grain discolouration." },
+      "grain_fill_dough":  { "yield_loss_pct": [5, 20],  "confidence": "medium", "notes": "Grain already filling; sheath blight still active." },
+      "maturity":          { "yield_loss_pct": [2, 10],  "confidence": "low",    "notes": "Minimal; storage grain discolouration reduces quality." }
+    },
+    "severity_multipliers": {
+      "trace":    0.05,
+      "low":      0.20,
+      "moderate": 0.50,
+      "high":     0.80,
+      "severe":   1.00
+    }
+  },
+  "cotton_bollworm": {
+    "pathogen": "Helicoverpa armigera (American bollworm), Pectinophora gossypiella (pink bollworm)",
+    "primary_hosts": ["cotton"],
+    "notes": "Bollworm complex is the primary biotic constraint on cotton yield in India. Bt cotton has significantly reduced losses but resistance development (post-2010 in India) has partially eroded efficacy for pink bollworm. ICAR-CICR estimates losses still reach 15-40% in non-Bt or resistance-affected fields.",
+    "stages": {
+      "germination":  { "yield_loss_pct": [0, 2],   "confidence": "high",   "notes": "No bollworm at germination." },
+      "seedling":     { "yield_loss_pct": [0, 5],   "confidence": "high",   "notes": "Cutworms possible; bollworm not yet established." },
+      "squaring":     { "yield_loss_pct": [5, 20],  "confidence": "high",   "notes": "Square shedding from early instar larvae. Economic threshold: 1 larva/plant." },
+      "flowering":    { "yield_loss_pct": [10, 35], "confidence": "high",   "notes": "Bloom abortion from larval feeding. Critical window for Bt efficacy assessment." },
+      "boll_development":{ "yield_loss_pct": [20, 50], "confidence": "high", "notes": "Direct boll feeding = fibre and seed destruction. Pink bollworm enters boll." },
+      "boll_opening": { "yield_loss_pct": [10, 25], "confidence": "medium", "notes": "Staining and downgrading of open cotton. Reduced price." },
+      "maturity":     { "yield_loss_pct": [2, 10],  "confidence": "low",    "notes": "Late-season mopping up; main damage already done." }
+    },
+    "severity_multipliers": {
+      "trace":    0.05,
+      "low":      0.20,
+      "moderate": 0.50,
+      "high":     0.80,
+      "severe":   1.00
+    }
+  },
+  "generic_fungal": {
+    "pathogen": "Mixed fungal complex (Alternaria spp., Cercospora spp., Colletotrichum spp., Botrytis spp., downy mildew)",
+    "primary_hosts": ["wheat", "rice", "cotton", "tomato"],
+    "notes": "Generic fungal disease lookup for diseases without a specific BLITECAST-style forecast model. Uses humidity-temperature band rules. Loss estimates are wider ranges from Oerke (2006) and Savary et al. (2019).",
+    "stages": {
+      "germination":       { "yield_loss_pct": [0, 10],  "confidence": "medium", "notes": "Damping off, seed rot." },
+      "seedling":          { "yield_loss_pct": [5, 20],  "confidence": "medium", "notes": "Seedling blight." },
+      "vegetative":        { "yield_loss_pct": [5, 25],  "confidence": "medium", "notes": "Foliar diseases, defoliation." },
+      "tillering":         { "yield_loss_pct": [5, 25],  "confidence": "medium", "notes": "Sheath diseases, foliar blight." },
+      "squaring":          { "yield_loss_pct": [5, 20],  "confidence": "medium", "notes": "Square shed, Alternaria." },
+      "flowering":         { "yield_loss_pct": [10, 35], "confidence": "medium", "notes": "Scab, Botrytis at flowering." },
+      "fruit_set":         { "yield_loss_pct": [15, 40], "confidence": "medium", "notes": "Fruit rot, blossom end infection." },
+      "grain_fill_early":  { "yield_loss_pct": [10, 30], "confidence": "medium", "notes": "Grain infection, shrivelling." },
+      "grain_fill_late":   { "yield_loss_pct": [5, 20],  "confidence": "medium", "notes": "Late blight." },
+      "ripening":          { "yield_loss_pct": [5, 15],  "confidence": "low",    "notes": "Storage rots." },
+      "maturity":          { "yield_loss_pct": [2, 10],  "confidence": "low",    "notes": "End-of-season." }
+    },
+    "severity_multipliers": {
+      "trace":    0.10,
+      "low":      0.30,
+      "moderate": 0.60,
+      "high":     0.85,
+      "severe":   1.00
+    }
+  }
+}

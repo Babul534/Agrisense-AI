@@ -1,0 +1,182 @@
+[
+  {
+    "scenario_id": "RS_01_LATE_BLIGHT_72H_EPIDEMIC",
+    "disease_type": "late_blight",
+    "crop_stage": "flowering",
+    "consecutive_hours_favourable": 72.0,
+    "temperature_c": 18.0,
+    "relative_humidity_pct": 94.0,
+    "expected_risk_level": "high",
+    "literature_reference": "Section 6.2 golden test case; Krause et al. (1975) BLITECAST epidemic threshold",
+    "agronomic_rationale": "72 consecutive hours with RH >=90% and temperature in 10-24°C exceeds 3 consecutive Smith Periods, triggering epidemic late blight warning."
+  },
+  {
+    "scenario_id": "RS_02_LATE_BLIGHT_48H_SMITH_PERIOD",
+    "disease_type": "late_blight",
+    "crop_stage": "vegetative",
+    "consecutive_hours_favourable": 48.0,
+    "temperature_c": 16.5,
+    "relative_humidity_pct": 92.0,
+    "expected_risk_level": "high",
+    "literature_reference": "Smith L.P. (1956) Plant Pathology 5(3):83-87; 2 consecutive Smith Period days",
+    "agronomic_rationale": "48 consecutive hours of favorable temperature and RH satisfies the two-day Smith Period criteria for fungicide spray advisory."
+  },
+  {
+    "scenario_id": "RS_03_LATE_BLIGHT_60H_PROLONGED",
+    "disease_type": "late_blight",
+    "crop_stage": "fruit_set",
+    "consecutive_hours_favourable": 60.0,
+    "temperature_c": 20.0,
+    "relative_humidity_pct": 91.0,
+    "expected_risk_level": "high",
+    "literature_reference": "Fry W.E. (1977) Phytopathology 67:415-420",
+    "agronomic_rationale": "60 hours of optimal conditions (10-24°C, RH >90%) allows rapid secondary sporangial cycling."
+  },
+  {
+    "scenario_id": "RS_04_LATE_BLIGHT_18H_MODERATE",
+    "disease_type": "late_blight",
+    "crop_stage": "vegetative",
+    "consecutive_hours_favourable": 18.0,
+    "temperature_c": 17.0,
+    "relative_humidity_pct": 93.0,
+    "expected_risk_level": "moderate",
+    "literature_reference": "Krause et al. (1975) BLITECAST single-day partial Smith Period",
+    "agronomic_rationale": "18 hours >=12h threshold represents partial Smith Period infection potential; warrants monitoring but not immediate emergency spray."
+  },
+  {
+    "scenario_id": "RS_05_LATE_BLIGHT_24H_SINGLE_DAY",
+    "disease_type": "late_blight",
+    "crop_stage": "flowering",
+    "consecutive_hours_favourable": 24.0,
+    "temperature_c": 15.0,
+    "relative_humidity_pct": 90.5,
+    "expected_risk_level": "moderate",
+    "literature_reference": "Hyre R.A. (1954) Plant Disease Reporter 38:245-253",
+    "agronomic_rationale": "24 consecutive hours fulfills 1 single Smith day; high risk requires a second consecutive day."
+  },
+  {
+    "scenario_id": "RS_06_LATE_BLIGHT_40H_SUB_HIGH",
+    "disease_type": "late_blight",
+    "crop_stage": "fruit_development",
+    "consecutive_hours_favourable": 40.0,
+    "temperature_c": 19.5,
+    "relative_humidity_pct": 95.0,
+    "expected_risk_level": "moderate",
+    "literature_reference": "BLITECAST 12-47 hour moderate risk accumulation window",
+    "agronomic_rationale": "40 hours falls just short of the 48-hour two-day threshold; elevated moderate risk."
+  },
+  {
+    "scenario_id": "RS_07_LATE_BLIGHT_8H_EARLY",
+    "disease_type": "late_blight",
+    "crop_stage": "seedling",
+    "consecutive_hours_favourable": 8.0,
+    "temperature_c": 16.0,
+    "relative_humidity_pct": 92.0,
+    "expected_risk_level": "low",
+    "literature_reference": "Smith (1956) - minimum 11h daily threshold required for blight unit accumulation",
+    "agronomic_rationale": "8 hours is below the 11-12 hour minimum incubation threshold; Phytophthora sporangia cannot establish infection."
+  },
+  {
+    "scenario_id": "RS_08_LATE_BLIGHT_4H_BRIEF_DEW",
+    "disease_type": "late_blight",
+    "crop_stage": "vegetative",
+    "consecutive_hours_favourable": 4.0,
+    "temperature_c": 18.0,
+    "relative_humidity_pct": 96.0,
+    "expected_risk_level": "low",
+    "literature_reference": "Crosier W. (1934) Phytopathology late blight sporulation requirements",
+    "agronomic_rationale": "4 hours of nocturnal dew is transient; leaves dry before zoospore penetration completes."
+  },
+  {
+    "scenario_id": "RS_09_LATE_BLIGHT_HIGH_TEMP_INHIBITION",
+    "disease_type": "late_blight",
+    "crop_stage": "flowering",
+    "consecutive_hours_favourable": 0.0,
+    "temperature_c": 28.5,
+    "relative_humidity_pct": 92.0,
+    "expected_risk_level": "low",
+    "literature_reference": "Smith (1956) temperature ceiling of 24°C; sporangia perish above 27°C",
+    "agronomic_rationale": "High temperatures (>24°C) thermally arrest Phytophthora infestans viability even with high humidity."
+  },
+  {
+    "scenario_id": "RS_10_LATE_BLIGHT_COLD_TEMPERATURE_ARREST",
+    "disease_type": "late_blight",
+    "crop_stage": "vegetative",
+    "consecutive_hours_favourable": 0.0,
+    "temperature_c": 7.0,
+    "relative_humidity_pct": 95.0,
+    "expected_risk_level": "low",
+    "literature_reference": "Smith (1956) lower threshold 10°C",
+    "agronomic_rationale": "Temperatures below 10°C severely suppress zoospore motility and germination rate."
+  },
+  {
+    "scenario_id": "RS_11_LATE_BLIGHT_DRY_AIR_DEFICIT",
+    "disease_type": "late_blight",
+    "crop_stage": "flowering",
+    "consecutive_hours_favourable": 0.0,
+    "temperature_c": 18.0,
+    "relative_humidity_pct": 74.0,
+    "expected_risk_level": "low",
+    "literature_reference": "Smith (1956) 90% RH criterion",
+    "agronomic_rationale": "RH of 74% fails the mandatory 90% humidity threshold; sporangia desiccate within hours."
+  },
+  {
+    "scenario_id": "RS_12_LATE_BLIGHT_HOT_DRY_SUMMER",
+    "disease_type": "late_blight",
+    "crop_stage": "ripening",
+    "consecutive_hours_favourable": 0.0,
+    "temperature_c": 34.0,
+    "relative_humidity_pct": 42.0,
+    "expected_risk_level": "low",
+    "literature_reference": "Agrios (2005) Environmental effects on fungal plant diseases",
+    "agronomic_rationale": "Hot and dry conditions are completely hostile to late blight establishment."
+  },
+  {
+    "scenario_id": "RS_13_GENERIC_FUNGAL_EPIDEMIC",
+    "disease_type": "generic_fungal",
+    "crop_stage": "flowering",
+    "consecutive_hours_favourable": 52.0,
+    "temperature_c": 24.0,
+    "relative_humidity_pct": 94.0,
+    "consecutive_hours_above_threshold": 52.0,
+    "expected_risk_level": "high",
+    "literature_reference": "Agrios (2005) Plant Pathology 5th ed. Ch. 3; RH >90%, temp 15-28°C, >=48h",
+    "agronomic_rationale": "Sustained high humidity (>90%) and optimal fungal temperature (24°C) for >48h causes high fungal infection pressure."
+  },
+  {
+    "scenario_id": "RS_14_GENERIC_FUNGAL_MODERATE",
+    "disease_type": "generic_fungal",
+    "crop_stage": "vegetative",
+    "consecutive_hours_favourable": 20.0,
+    "temperature_c": 22.0,
+    "relative_humidity_pct": 84.0,
+    "consecutive_hours_above_threshold": 20.0,
+    "expected_risk_level": "moderate",
+    "literature_reference": "Agrios (2005) RH 80-90% and temp 15-30°C",
+    "agronomic_rationale": "RH of 84% and 22°C creates favourable environment for spore germination without reaching epidemic threshold."
+  },
+  {
+    "scenario_id": "RS_15_GENERIC_FUNGAL_LOW_HUMIDITY",
+    "disease_type": "generic_fungal",
+    "crop_stage": "seedling",
+    "consecutive_hours_favourable": 0.0,
+    "temperature_c": 25.0,
+    "relative_humidity_pct": 65.0,
+    "consecutive_hours_above_threshold": 0.0,
+    "expected_risk_level": "low",
+    "literature_reference": "Agrios (2005) RH <80% sub-threshold",
+    "agronomic_rationale": "Relative humidity under 80% is insufficient for foliar fungal spore hydration and germ-tube emergence."
+  },
+  {
+    "scenario_id": "RS_16_GENERIC_FUNGAL_EXCESSIVE_HEAT",
+    "disease_type": "generic_fungal",
+    "crop_stage": "vegetative",
+    "consecutive_hours_favourable": 0.0,
+    "temperature_c": 38.0,
+    "relative_humidity_pct": 85.0,
+    "consecutive_hours_above_threshold": 0.0,
+    "expected_risk_level": "low",
+    "literature_reference": "Agrios (2005) temperature >35°C thermal denaturation",
+    "agronomic_rationale": "Extreme temperature of 38°C denatures fungal enzymes, suppressing fungal pathogen establishment despite humidity."
+  }
+]
