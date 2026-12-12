@@ -1,0 +1,18 @@
+# Environment and credentials
+.env
+!.env.example
+
+# Python cache and bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local database, logs, and runtime caches
+agrisense.db
+logs/
+*_cache.json
+
+# Evaluation results (keep folder via .gitkeep)
+evaluation/results/*.json
+!evaluation/results/.gitkeep

@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  path_filters:
+    - "!**/node_modules/**"
+    - "!**/dist/**"
+    - "!**/__pycache__/**"
+    - "**/.gsd/**"
+    - "!**/*_cache.json"
+    - "!**/logs/**"
+    - "!**/*.db"
+  path_instructions:
+    - path: "backend/app/routers/**/*.py"
+      instructions: |
+        - Verify every non-auth/non-health endpoint enforces `Depends(get_current_user)` and checks resource ownership (`user_id`), returning HTTP 403 Forbidden on cross-tenant access (never silent filtering on direct ID access).
+        - Verify no raw SQL string interpolation is used.
+    - path: "backend/app/agents/**/*.py"
+      instructions: |
+        - Ensure Groq model constants use currently active Groq models (not deprecated `compound-beta` or `groq/compound`).
+        - Preserve Section 7 `data_freshness` envelopes (`fetched_at`, `ttl_seconds`, `is_stale`) and Section 8 arbitration priority tiers.
+    - path: "backend/app/db/**/*.py"
+      instructions: |
+        - Ensure SQLAlchemy uses pooled connections (`pool_pre_ping=True`) rather than `NullPool` against remote Neon PostgreSQL.
+        - Ensure every farm, decision, and feedback query scopes properly by `user_id`.
+    - path: "frontend/src/**/*.ts"
+      instructions: |
+        - Never hardcode backend URLs outside `src/api/client.ts` or `src/api/decisions.ts`.
+        - Verify `Authorization: Bearer <token>` from `localStorage.getItem('agrisense_token')` is attached on every API request.
+    - path: "frontend/src/**/*.tsx"
+      instructions: |
+        - Preserve the AgriSense design system: deep forest green `#1F3D2E`, warm soil brown `#6B4E3D`, wheat gold `#D4A64A`, warm parchment `#FAF7F0`, sky blue `#7B9EB0` (weather only), alert rust `#B8493A` (risk/stale only), Fraunces/Lora headings + Inter/Plus Jakarta Sans data.
+        - Keep `<UserBadge compact />` on authenticated headers and avoid React Compiler purity/effect warnings (`oxlint`).
+
+chat:
+  auto_reply: true

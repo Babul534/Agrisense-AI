@@ -1,16 +1,41 @@
-# Environment and credentials
+# Environment & secrets (NEVER commit)
 .env
+.env.*
 !.env.example
+**/.env
+**/.env.*
+!**/.env.example
 
-# Python cache and bytecode
+# Node / Frontend build artifacts
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+**/dist-ssr/
+*.local
+
+# Python cache & virtual environments
 __pycache__/
-*.pyc
-*.pyo
+**/__pycache__/
+*.py[cod]
 *.pyd
+.venv/
+venv/
+**/.venv/
+**/venv/
 
-# Local database
-agrisense.db
+# Local databases, logs, and runtime caches
+*.db
+*.sqlite
+*.sqlite3
+logs/
+**/logs/
+*.log
+**/*_cache.json
 
-# Evaluation results (keep folder via .gitkeep)
-evaluation/results/*.json
-!evaluation/results/.gitkeep
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

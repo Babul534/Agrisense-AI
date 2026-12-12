@@ -1,0 +1,22 @@
+# AgriSense AI — Roo Code Workspace Rules
+
+Follow these project rules on every task:
+
+1. **Source of Truth & State**
+   - Always check `.gsd/STATE.md`, `.gsd/ROADMAP.md`, and `.gsd/TODO.md` before starting work so you pick up the exact remaining tasks without redoing completed phases.
+   - Architecture spec: `agrisense-ai-architecture.md`.
+
+2. **Autonomy & Verification**
+   - Follow `AGENTS.md`: verify all edits directly with concrete test/build/HTTP evidence before reporting completion.
+   - Python runtime for backend commands is `C:\Users\BABUL\AppData\Local\Programs\Python\Python314\python.EXE`.
+   - Frontend checks: run `npm run lint` (`oxlint`) and `npm run build` inside `frontend/`.
+
+3. **Backend Tenancy & API Standards**
+   - Every user-owned endpoint (`/farms`, `/farms/{id}/fields`, `/decisions`, `/feedback`, `/qa`) MUST use `Depends(get_current_user)` and raise HTTP `403 Forbidden` when accessing another user's data.
+   - Re-verify multi-tenant isolation after auth/DB edits with `python -u verify_data_isolation.py` inside `backend/`.
+   - Never use deprecated Groq models (`compound-beta`, `groq/compound`); use active models (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`).
+
+4. **Frontend Design & Auth Standards**
+   - Palette: Primary `#1F3D2E`, Secondary `#6B4E3D`, Accent `#D4A64A`, Background `#FAF7F0`, Weather-only `#7B9EB0`, Risk/Stale-only `#B8493A`.
+   - Headings/farm names use `var(--font-serif)` (Fraunces/Lora); body/metrics use `var(--font-sans)`.
+   - All API requests must flow through `frontend/src/api/client.ts` (or `decisions.ts` for multipart) with `Authorization: Bearer <token>`.

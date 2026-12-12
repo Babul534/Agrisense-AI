@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  path_filters:
+    - "!**/__pycache__/**"
+    - "!**/*_cache.json"
+    - "!**/logs/**"
+    - "!**/*.db"
+  path_instructions:
+    - path: "app/routers/**/*.py"
+      instructions: |
+        - Enforce `Depends(get_current_user)` and HTTP 403 Forbidden ownership validation on every user-scoped resource (`/farms`, `/fields`, `/decisions`, `/feedback`, `/qa`, `/translate`).
+        - Do not return another user's records or leak cross-tenant metadata.
+    - path: "app/agents/**/*.py"
+      instructions: |
+        - Do not use retired Groq models (`compound-beta`, `groq/compound`). Use active Groq models (`openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b`).
+        - Preserve Section 7 `data_freshness` metadata and Section 8 arbitration tiers.
+    - path: "app/db/**/*.py"
+      instructions: |
+        - Maintain SQLAlchemy connection pooling (`pool_pre_ping=True`) for Neon PostgreSQL and preserve `user_id` scoping.

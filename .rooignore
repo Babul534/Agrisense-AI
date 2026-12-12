@@ -1,0 +1,12 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+**/__pycache__/
+backend/logs/
+backend/agrisense.db
+backend/app/decisions_cache.json
+backend/app/feedback_cache.json
+backend/.env
+frontend/.env
+.git/
+backend/.git/
